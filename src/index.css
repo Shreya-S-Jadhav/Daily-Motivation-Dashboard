@@ -1,0 +1,149 @@
+/* ── Tailwind directives ─────────────────────────────────────────────────── */
+@import "tailwindcss";
+
+/* ── Google Fonts ────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap');
+
+/* ── Base overrides ──────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    font-family: 'Lora', Georgia, serif;
+    background-color: #faf8f5;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(
+      155deg,
+      #fdf9f4 0%,
+      #faf6ef 40%,
+      #f5f0e8 100%
+    );
+  }
+
+  .font-sans {
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+}
+
+/* ── Reusable component classes ──────────────────────────────────────────── */
+@layer components {
+
+  /* Quote card – elevated with a warm-tinted shadow */
+  .quote-card {
+    background: #ffffff;
+    border: 1px solid #e8e2d9;
+    border-radius: 1.25rem;
+    box-shadow:
+      0 1px 2px rgba(120, 100, 60, 0.04),
+      0 4px 12px rgba(120, 100, 60, 0.08),
+      0 16px 40px rgba(120, 100, 60, 0.06);
+    transition: box-shadow 0.3s ease;
+  }
+  .quote-card:hover {
+    box-shadow:
+      0 2px 4px rgba(120, 100, 60, 0.06),
+      0 8px 20px rgba(120, 100, 60, 0.12),
+      0 24px 56px rgba(120, 100, 60, 0.08);
+  }
+
+  /* Decorative large opening quote mark */
+  .quote-mark {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 5rem;
+    line-height: 0.6;
+    color: #e8ddd0;
+    user-select: none;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  /* Page header with a frosted-glass feel */
+  .site-header {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #ece6dc;
+    box-shadow: 0 1px 0 rgba(120, 100, 60, 0.06), 0 2px 8px rgba(120, 100, 60, 0.04);
+  }
+
+  /* Liked-quote sidebar cards */
+  .liked-card {
+    background: #fffdf9;
+    border: 1px solid #ede7db;
+    border-radius: 0.875rem;
+    padding: 1rem;
+    box-shadow: 0 1px 3px rgba(120, 100, 60, 0.06);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .liked-card:hover {
+    box-shadow: 0 4px 14px rgba(120, 100, 60, 0.12);
+    transform: translateY(-1px);
+  }
+
+  /* Empty-state dashed box */
+  .empty-state {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1.5px dashed #d6cfc4;
+    border-radius: 0.875rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  /* Like button – outlined warm style */
+  .btn-like {
+    border: 1.5px solid #d6cfc4;
+    background: #ffffff;
+    color: #6b6560;
+    border-radius: 0.5rem;
+    padding: 0.625rem 1.5rem;
+    font-size: 0.875rem;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+  .btn-like:hover:not(:disabled) {
+    background: #fdf5f5;
+    border-color: #f0a0a0;
+    color: #c0504d;
+  }
+  .btn-like.liked {
+    background: #fff1f1;
+    border-color: #f0a0a0;
+    color: #c0504d;
+  }
+  .btn-like.liked:hover:not(:disabled) {
+    background: #ffe4e4;
+  }
+  .btn-like:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+/* ── Custom scrollbar for the liked-quotes list ──────────────────────────── */
+.liked-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #d6cfc4 transparent;
+}
+.liked-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.liked-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.liked-scroll::-webkit-scrollbar-thumb {
+  background: #d6cfc4;
+  border-radius: 9999px;
+}
+.liked-scroll::-webkit-scrollbar-thumb:hover {
+  background: #bfb8ae;
+}
+
+/* ── Subtle pulse for loading state ─────────────────────────────────────── */
+@keyframes softPulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 0.9; }
+}
+.loading-text {
+  animation: softPulse 1.6s ease-in-out infinite;
+}
